@@ -10,6 +10,7 @@ An AI-powered application for searching, anaylzing, and comparing financial prod
 ### 🛠️ Tech Stack
 ```
 Platform: Visual Studio Code
+Framework: Flutter
 Language: Dart, TypeScript
 Architecture: MVVM, Repository System
 State Management: Riverpod
