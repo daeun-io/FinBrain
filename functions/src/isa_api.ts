@@ -142,10 +142,10 @@ const RETRYABLE_CODES = new Set([
   "EAI_AGAIN",
 ]);
 
-async function fetchWithRetry(url: string, retries = 3): Promise<Response> {
+async function fetchWithRetry(url: string, retries = 2): Promise<Response> {
   for (let attempt = 0; ; attempt++) {
     try {
-      return await fetch(url, { signal: AbortSignal.timeout(30000) });
+      return await fetch(url, { signal: AbortSignal.timeout(10000) });
     } catch (e: any) {
       const code = e?.cause?.code ?? e?.code;
       const retryable = RETRYABLE_CODES.has(code) || e?.name === "TimeoutError";
