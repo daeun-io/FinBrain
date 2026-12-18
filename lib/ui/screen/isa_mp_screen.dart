@@ -67,6 +67,9 @@ class _IsaMpScreenState extends ConsumerState<IsaMpScreen> {
         const SizedBox(height: 24.0),
         products.when(
           data: (data) {
+            if(data == null){
+              return const Expanded(child: ShowingErrorWidget());
+            }
             // 최대 페이지 불러와 최대 페이지 계산
             // Fetch total count and calculate maximum page
             return Expanded(

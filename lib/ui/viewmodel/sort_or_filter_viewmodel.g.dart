@@ -61,7 +61,7 @@ final class SortOrFilterTextViewModelProvider
 }
 
 String _$sortOrFilterTextViewModelHash() =>
-    r'e6ea5b491627cf4060e2f7c5ed9c775d2a8643a4';
+    r'347dc3abf01a5e1eaaa1c50eb3f2fce30238fb30';
 
 final class SortOrFilterTextViewModelFamily extends $Family
     with

@@ -55,7 +55,7 @@ class AiAssistScreenViewmodel extends _$AiAssistScreenViewmodel {
     final likedList = await ref.read(fetchLikedViewmodelProvider.future);
     final product =
         productList
-            .where((e) => (e.commonInfo.productName == tag))
+            ?.where((e) => (e.commonInfo.productName == tag))
             .firstOrNull ??
         likedList.where((e) => e.commonInfo.productName == tag).firstOrNull;
     return product;
@@ -204,7 +204,8 @@ class AiAssistScreenViewmodel extends _$AiAssistScreenViewmodel {
   // Functions for product detail tutorial
   Future<bool> readProductDetailTutorial() async {
     final user = GoogleAuthService.getCurrentUser();
-    if (user == null || user.displayName == null || user.email == null) return true;
+    if (user == null || user.displayName == null || user.email == null)
+      return true;
     return userDataSource.readProductDetailTutorial(user);
   }
 
@@ -227,7 +228,9 @@ class AiComparisonScreenViewmodel extends _$AiComparisonScreenViewmodel {
     );
 
     if (!isTutorialShown) {
-      final mock = ref.read(aiCompTutorialViewmodelProvider.notifier).getMockRes();
+      final mock = ref
+          .read(aiCompTutorialViewmodelProvider.notifier)
+          .getMockRes();
       return mock;
     } else {
       return _askComparsion(items);
@@ -242,9 +245,7 @@ class AiComparisonScreenViewmodel extends _$AiComparisonScreenViewmodel {
       final itemList = items.split("`");
 
       final newResponse = await ref.read(
-        aiResponseViewmodelProvider(
-          "$itemList의 주요 공통점과 차이점을 표 없이",
-        ).future,
+        aiResponseViewmodelProvider("$itemList의 주요 공통점과 차이점을 표 없이").future,
       );
 
       if (newResponse == null || newResponse.isEmpty) {

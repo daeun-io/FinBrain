@@ -158,7 +158,7 @@ class _IsaBaseScreenState extends ConsumerState<IsaBaseScreen> {
         children: [
           for (final label in column)
             Flexible(
-              flex: (label == "ISA 종류" || label == "편입자산 구분") ? 3 : 2,
+              flex: (label == "ISA 종류" || label == "편입자산 구분" || label == "금액/비율") ? 3 : 2,
               child: Center(
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
@@ -227,7 +227,7 @@ class _IsaBaseScreenState extends ConsumerState<IsaBaseScreen> {
     final formatter = NumberFormat("###,##0.##", "en_US");
     final number = double.tryParse(text);
     return Flexible(
-      flex: (type == "incAstCtg" || type == "isaForm") ? 3 : 2,
+      flex: (type == "incAstCtg" || type == "isaForm" || type == "amount") ? 3 : 2,
       child: Center(
         child: Text(
           (number == null) ? text : formatter.format(number),

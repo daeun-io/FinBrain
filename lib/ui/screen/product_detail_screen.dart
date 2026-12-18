@@ -149,7 +149,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
     return ((widget.fromLikedScreen) ? likedList : productList).when(
       data: (data) {
         final product = data
-            .where(
+            ?.where(
               (e) => (widget.category == ProductCategory.isaMp)
                   ? e.commonInfo.productName == widget.productName &&
                         e.commonInfo.companyName == widget.companyName
@@ -159,7 +159,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
             .firstOrNull;
         // 상품이 없을 경우 원래 화면으로 돌아가기
         // Back to main screen when no product found
-        if (product == null) {
+        if (data == null || product == null) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (context.mounted) {
               Navigator.of(context).pop();

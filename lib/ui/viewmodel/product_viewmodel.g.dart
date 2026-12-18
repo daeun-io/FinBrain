@@ -14,7 +14,7 @@ final fetchProductViewmodelProvider = FetchProductViewmodelFamily._();
 
 final class FetchProductViewmodelProvider
     extends
-        $AsyncNotifierProvider<FetchProductViewmodel, List<FinancialProduct>> {
+        $AsyncNotifierProvider<FetchProductViewmodel, List<FinancialProduct>?> {
   FetchProductViewmodelProvider._({
     required FetchProductViewmodelFamily super.from,
     required ProductCategory super.argument,
@@ -52,15 +52,15 @@ final class FetchProductViewmodelProvider
 }
 
 String _$fetchProductViewmodelHash() =>
-    r'0fdbccbf28c9b32244d751741844343782ce0711';
+    r'f594f3ba16fc9a08c9d176ca80f4b1684d3ecf3a';
 
 final class FetchProductViewmodelFamily extends $Family
     with
         $ClassFamilyOverride<
           FetchProductViewmodel,
-          AsyncValue<List<FinancialProduct>>,
-          List<FinancialProduct>,
-          FutureOr<List<FinancialProduct>>,
+          AsyncValue<List<FinancialProduct>?>,
+          List<FinancialProduct>?,
+          FutureOr<List<FinancialProduct>?>,
           ProductCategory
         > {
   FetchProductViewmodelFamily._()
@@ -80,25 +80,28 @@ final class FetchProductViewmodelFamily extends $Family
 }
 
 abstract class _$FetchProductViewmodel
-    extends $AsyncNotifier<List<FinancialProduct>> {
+    extends $AsyncNotifier<List<FinancialProduct>?> {
   late final _$args = ref.$arg as ProductCategory;
   ProductCategory get ctg => _$args;
 
-  FutureOr<List<FinancialProduct>> build(ProductCategory ctg);
+  FutureOr<List<FinancialProduct>?> build(ProductCategory ctg);
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
     final ref =
         this.ref
-            as $Ref<AsyncValue<List<FinancialProduct>>, List<FinancialProduct>>;
+            as $Ref<
+              AsyncValue<List<FinancialProduct>?>,
+              List<FinancialProduct>?
+            >;
     final element =
         ref.element
             as $ClassProviderElement<
               AnyNotifier<
-                AsyncValue<List<FinancialProduct>>,
-                List<FinancialProduct>
+                AsyncValue<List<FinancialProduct>?>,
+                List<FinancialProduct>?
               >,
-              AsyncValue<List<FinancialProduct>>,
+              AsyncValue<List<FinancialProduct>?>,
               Object?,
               Object?
             >;
@@ -113,7 +116,7 @@ final class ProductViewmodelProvider
     extends
         $NotifierProvider<
           ProductViewmodel,
-          AsyncValue<List<FinancialProduct>>
+          AsyncValue<List<FinancialProduct>?>
         > {
   ProductViewmodelProvider._({
     required ProductViewmodelFamily super.from,
@@ -141,10 +144,10 @@ final class ProductViewmodelProvider
   ProductViewmodel create() => ProductViewmodel();
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(AsyncValue<List<FinancialProduct>> value) {
+  Override overrideWithValue(AsyncValue<List<FinancialProduct>?> value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<AsyncValue<List<FinancialProduct>>>(
+      providerOverride: $SyncValueProvider<AsyncValue<List<FinancialProduct>?>>(
         value,
       ),
     );
@@ -161,15 +164,15 @@ final class ProductViewmodelProvider
   }
 }
 
-String _$productViewmodelHash() => r'436ef8120336dc79dd55a37900320390169de9d8';
+String _$productViewmodelHash() => r'ea302bf80f4fd51d048620021ca40c1ab2b4e566';
 
 final class ProductViewmodelFamily extends $Family
     with
         $ClassFamilyOverride<
           ProductViewmodel,
-          AsyncValue<List<FinancialProduct>>,
-          AsyncValue<List<FinancialProduct>>,
-          AsyncValue<List<FinancialProduct>>,
+          AsyncValue<List<FinancialProduct>?>,
+          AsyncValue<List<FinancialProduct>?>,
+          AsyncValue<List<FinancialProduct>?>,
           ProductCategory
         > {
   ProductViewmodelFamily._()
@@ -189,28 +192,28 @@ final class ProductViewmodelFamily extends $Family
 }
 
 abstract class _$ProductViewmodel
-    extends $Notifier<AsyncValue<List<FinancialProduct>>> {
+    extends $Notifier<AsyncValue<List<FinancialProduct>?>> {
   late final _$args = ref.$arg as ProductCategory;
   ProductCategory get ctg => _$args;
 
-  AsyncValue<List<FinancialProduct>> build(ProductCategory ctg);
+  AsyncValue<List<FinancialProduct>?> build(ProductCategory ctg);
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
     final ref =
         this.ref
             as $Ref<
-              AsyncValue<List<FinancialProduct>>,
-              AsyncValue<List<FinancialProduct>>
+              AsyncValue<List<FinancialProduct>?>,
+              AsyncValue<List<FinancialProduct>?>
             >;
     final element =
         ref.element
             as $ClassProviderElement<
               AnyNotifier<
-                AsyncValue<List<FinancialProduct>>,
-                AsyncValue<List<FinancialProduct>>
+                AsyncValue<List<FinancialProduct>?>,
+                AsyncValue<List<FinancialProduct>?>
               >,
-              AsyncValue<List<FinancialProduct>>,
+              AsyncValue<List<FinancialProduct>?>,
               Object?,
               Object?
             >;

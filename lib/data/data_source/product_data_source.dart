@@ -82,13 +82,7 @@ class ProductRemoteDataSource {
 
     try {
       final res = await _client.get(uri);
-      if (res.statusCode == 200) {
-        return jsonDecode(res.body) as Map<String, dynamic>;
-      } else {
-        throw Exception(
-          "[error] failed to load isa mp products : ${res.statusCode}, ${res.body}",
-        );
-      }
+      return jsonDecode(res.body) as Map<String, dynamic>;
     } catch (e) {
       throw Exception("[error] failed to load isa mp products : $e");
     }

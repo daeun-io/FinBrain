@@ -68,6 +68,9 @@ class _ProductBaseScreenState extends ConsumerState<ProductBaseScreen> {
           const SizedBox(height: 24.0),
           productState.when(
             data: (data) {
+              if(data == null) {
+                return const Expanded(child: ShowingErrorWidget());
+              }
               return Expanded(
                 child: ListView.builder(
                   itemCount: data.length,
