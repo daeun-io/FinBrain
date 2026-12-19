@@ -55,7 +55,7 @@ class AiAssistScreenViewmodel extends _$AiAssistScreenViewmodel {
     final likedList = await ref.read(fetchLikedViewmodelProvider.future);
     final product =
         productList
-            .where((e) => (e.commonInfo.productName == tag))
+            ?.where((e) => (e.commonInfo.productName == tag))
             .firstOrNull ??
         likedList.where((e) => e.commonInfo.productName == tag).firstOrNull;
     return product;
@@ -204,7 +204,8 @@ class AiAssistScreenViewmodel extends _$AiAssistScreenViewmodel {
   // Functions for product detail tutorial
   Future<bool> readProductDetailTutorial() async {
     final user = GoogleAuthService.getCurrentUser();
-    if (user == null || user.displayName == null || user.email == null) return true;
+    if (user == null || user.displayName == null || user.email == null)
+      return true;
     return userDataSource.readProductDetailTutorial(user);
   }
 
@@ -225,9 +226,11 @@ class AiComparisonScreenViewmodel extends _$AiComparisonScreenViewmodel {
     final isTutorialShown = await ref.read(
       aiCompTutorialViewmodelProvider.future,
     );
-    debugPrint('2. 튜토리얼 값: $isTutorialShown');
+
     if (!isTutorialShown) {
-      final mock = ref.read(aiCompTutorialViewmodelProvider.notifier).getMockRes();
+      final mock = ref
+          .read(aiCompTutorialViewmodelProvider.notifier)
+          .getMockRes();
       return mock;
     } else {
       return _askComparsion(items);
@@ -240,19 +243,11 @@ class AiComparisonScreenViewmodel extends _$AiComparisonScreenViewmodel {
     try {
       // `기준으로 분리
       final itemList = items.split("`");
-      // 프롬프트 설정
-      final tone = await userDataSource.getAiTone();
-      final tPrompt = switch (tone) {
-        "설명적으로" => "차근차근 설명해주세요. 복잡한 내용도 쉽게 이해하도록 예시를 들어가며 단계별로 풀어서 설명해주세요.",
-        "간결하게" => "핵심만 간단하게, 불필요한 설명을 제외하고 중요한 내용만 짧고 명확하게 설명해주세요",
-        "전문적으로" => "해당 분야의 정확한 용어를 사용하고, 구체적인 데이터나 절차를 포함해 전문적으로 설명해주세요",
-        _ => tone,
-      };
+
       final newResponse = await ref.read(
-        aiResponseViewmodelProvider(
-          "$itemList의 주요 공통점과 차이점을 표 없이 $tPrompt",
-        ).future,
+        aiResponseViewmodelProvider("$itemList의 주요 공통점과 차이점을 표 없이").future,
       );
+
       if (newResponse == null || newResponse.isEmpty) {
         return "오류가 발생했습니다. 다시 시도해주세요";
       }

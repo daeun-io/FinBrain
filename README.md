@@ -9,12 +9,12 @@ An AI-powered application for searching, anaylzing, and comparing financial prod
 
 ### 🛠️ Tech Stack
 ```
-FrameWork & Language: Flutter & Dart
-Architecture: MVVM, Repository Pattern
-Network: HTTP
+Platform: Visual Studio Code
+Framework: Flutter
+Language: Dart, TypeScript
+Architecture: MVVM, Repository System
 State Management: Riverpod
-Database: Firebase Firestore
-Authentication: Firebase Authentication
+BaaS: Firebase
 ```
 
 ### 📚 Libraries

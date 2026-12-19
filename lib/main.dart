@@ -9,6 +9,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_app_check/firebase_app_check.dart';
 import 'firebase_options.dart';
 
 Future main() async {
@@ -41,6 +42,15 @@ Future main() async {
   // Initialize firestore
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   
+  await FirebaseAppCheck.instance.activate(
+    providerAndroid: AndroidDebugProvider(
+      debugToken: dotenv.env["DEBUG_APP_CHECK"],
+    ),
+    providerApple: AppleDebugProvider(
+      debugToken: dotenv.env["DEBUG_APP_CHECK"],
+    ),
+  );
+
   runApp(const ProviderScope(child: FinBrain()));
 }
 

@@ -243,7 +243,7 @@ final class AiComparisonScreenViewmodelProvider
 }
 
 String _$aiComparisonScreenViewmodelHash() =>
-    r'e29fb29ef7f944e87c196f431ca0b29ff39bcb0d';
+    r'cfabb5c30f2fb0bbf42ff4cdb1f51a60501570a5';
 
 final class AiComparisonScreenViewmodelFamily extends $Family
     with

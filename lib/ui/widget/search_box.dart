@@ -27,6 +27,7 @@ class _SearchBoxState extends ConsumerState<SearchBox> {
         minWidth: MediaQuery.of(context).size.width
       ),
       child: SearchBar(
+        onTapOutside: (event) => FocusManager.instance.primaryFocus?.unfocus(),
         // 입력 완료되면 필터링 함수 실행
         // Run filter function when submitted
         onSubmitted: ((value) => widget.searchItem(value)),
