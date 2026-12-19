@@ -283,21 +283,24 @@ class _MyPageDetailScreenState extends ConsumerState<MyPageDetailScreen> {
           ),
         );
       },
-      child: Row(
-        children: [
-          Text(
-            title,
-            style: textTheme.bodyMedium!.copyWith(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Row(
+          children: [
+            Text(
+              title,
+              style: textTheme.bodyMedium!.copyWith(
+                color: colorScheme.onSecondary,
+              ),
+            ),
+            const Spacer(),
+            Icon(
+              Icons.campaign_outlined,
+              size: 24,
               color: colorScheme.onSecondary,
             ),
-          ),
-          const Spacer(),
-          Icon(
-            Icons.campaign_outlined,
-            size: 24,
-            color: colorScheme.onSecondary,
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
