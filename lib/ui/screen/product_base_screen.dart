@@ -31,47 +31,47 @@ class _ProductBaseScreenState extends ConsumerState<ProductBaseScreen> {
         right: 20.0,
         bottom: 20.0,
       ),
-      child: Column(
-        children: [
-          // 검색창(search bar)
-          SearchBox(
-            searchItem: (value) {
-              ref
-                  .read(productViewmodelProvider(widget.category).notifier)
-                  .filterByKeyword(value);
-            },
-          ),
-          const SizedBox(height: 24.0),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      child: productState.when(
+        data: (data) {
+          if (data == null) {
+            return const Center(child: ShowingErrorWidget());
+          }
+          return Column(
             children: [
-              // 필터 버튼(filter button)
-              ProductFilter(category: widget.category),
-              // 정렬 바텀시트(sorting bottom sheet)
-              Expanded(
-                child: SortOrFilterText(
-                  category: widget.category,
-                  baseYear: "",
-                  onSortCriteriaChanged: (criteria) {
-                    ref
-                        .read(
-                          sortOrFilterTextViewModelProvider(
-                            widget.category,
-                          ).notifier,
-                        )
-                        .changeCriteria(criteria);
-                  },
-                ),
+              // 검색창(search bar)
+              SearchBox(
+                searchItem: (value) {
+                  ref
+                      .read(productViewmodelProvider(widget.category).notifier)
+                      .filterByKeyword(value);
+                },
               ),
-            ],
-          ),
-          const SizedBox(height: 24.0),
-          productState.when(
-            data: (data) {
-              if(data == null) {
-                return const Expanded(child: ShowingErrorWidget());
-              }
-              return Expanded(
+              const SizedBox(height: 24.0),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  // 필터 버튼(filter button)
+                  ProductFilter(category: widget.category),
+                  // 정렬 바텀시트(sorting bottom sheet)
+                  Expanded(
+                    child: SortOrFilterText(
+                      category: widget.category,
+                      baseYear: "",
+                      onSortCriteriaChanged: (criteria) {
+                        ref
+                            .read(
+                              sortOrFilterTextViewModelProvider(
+                                widget.category,
+                              ).notifier,
+                            )
+                            .changeCriteria(criteria);
+                      },
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 24.0),
+              Expanded(
                 child: ListView.builder(
                   itemCount: data.length,
                   itemBuilder: (context, index) => Padding(
@@ -86,12 +86,12 @@ class _ProductBaseScreenState extends ConsumerState<ProductBaseScreen> {
                     ),
                   ),
                 ),
-              );
-            },
-            error: (err, stack) => const Expanded(child: ShowingErrorWidget()),
-            loading: () => const Expanded(child: CustomProgressIndicator()),
-          ),
-        ],
+              ),
+            ],
+          );
+        },
+        error: (err, stack) => const Center(child: ShowingErrorWidget()),
+        loading: () => const Center(child: CustomProgressIndicator()),
       ),
     );
   }

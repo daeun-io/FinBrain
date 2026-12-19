@@ -29,50 +29,50 @@ class _IsaMpScreenState extends ConsumerState<IsaMpScreen> {
     final baseYears = ref.watch(selectedBaseYearViewmodelProvider);
     final baseYear = baseYears[ProductCategory.isaMp] ?? DateTime.now().year;
 
-    return Column(
-      children: [
-        const SizedBox(height: 24.0),
-        // 검색창(search bar)
-        SearchBox(
-          searchItem: (value) {
-            ref
-                .read(productViewmodelProvider(ProductCategory.isaMp).notifier)
-                .filterByKeyword(value);
-          },
-        ),
-        const SizedBox(height: 24.0),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return products.when(
+      data: (data) {
+        if (data == null) {
+          return const Center(child: ShowingErrorWidget());
+        }
+        return Column(
           children: [
-            // 필터 버튼(filter button)
-            ProductFilter(category: ProductCategory.isaMp),
-            // 정렬 바텀시트(sorting bottom sheet)
-            Expanded(
-              child: SortOrFilterText(
-                category: ProductCategory.isaMp,
-                baseYear: baseYear.toString(),
-                onSortCriteriaChanged: (criteria) {
-                  ref
-                      .read(
-                        sortOrFilterTextViewModelProvider(
-                          ProductCategory.isaMp,
-                        ).notifier,
-                      )
-                      .changeCriteria(criteria);
-                },
-              ),
+            const SizedBox(height: 24.0),
+            // 검색창(search bar)
+            SearchBox(
+              searchItem: (value) {
+                ref
+                    .read(
+                      productViewmodelProvider(ProductCategory.isaMp).notifier,
+                    )
+                    .filterByKeyword(value);
+              },
             ),
-          ],
-        ),
-        const SizedBox(height: 24.0),
-        products.when(
-          data: (data) {
-            if(data == null){
-              return const Expanded(child: ShowingErrorWidget());
-            }
-            // 최대 페이지 불러와 최대 페이지 계산
-            // Fetch total count and calculate maximum page
-            return Expanded(
+            const SizedBox(height: 24.0),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                // 필터 버튼(filter button)
+                ProductFilter(category: ProductCategory.isaMp),
+                // 정렬 바텀시트(sorting bottom sheet)
+                Expanded(
+                  child: SortOrFilterText(
+                    category: ProductCategory.isaMp,
+                    baseYear: baseYear.toString(),
+                    onSortCriteriaChanged: (criteria) {
+                      ref
+                          .read(
+                            sortOrFilterTextViewModelProvider(
+                              ProductCategory.isaMp,
+                            ).notifier,
+                          )
+                          .changeCriteria(criteria);
+                    },
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 24.0),
+            Expanded(
               child: ListView.builder(
                 itemCount: data.length,
                 itemBuilder: (context, index) => Padding(
@@ -87,12 +87,12 @@ class _IsaMpScreenState extends ConsumerState<IsaMpScreen> {
                   ),
                 ),
               ),
-            );
-          },
-          error: (err, stack) => const Expanded(child: ShowingErrorWidget()),
-          loading: () => const Expanded(child: CustomProgressIndicator()),
-        ),
-      ],
+            ),
+          ],
+        );
+      },
+      error: (err, stack) => const Center(child: ShowingErrorWidget()),
+      loading: () => const Center(child: CustomProgressIndicator()),
     );
   }
 }
