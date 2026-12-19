@@ -79,7 +79,7 @@ class ProductRemoteDataSource {
       "/fetchIsaProducts",
       params.toQueryParams(),
     );
-
+    
     try {
       final res = await _client.get(uri);
       return jsonDecode(res.body) as Map<String, dynamic>;

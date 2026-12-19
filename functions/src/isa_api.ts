@@ -6,7 +6,7 @@ const BASE_URL =
 const PAGE_SIZE = 10000;
 const RESULT_TYPE = "json";
 
-export const fetchIsaProducts = onRequest(async (request, response) => {
+export const fetchIsaProducts = onRequest({ timeoutSeconds: 30 }, async (request, response) => {
   response.set("Access-Control-Allow-Origin", "*");
 
   try {
@@ -87,7 +87,7 @@ export const fetchIsaProducts = onRequest(async (request, response) => {
       return;
     }
     console.error("Error occurred", error);
-    response.status(500).send("Internal server error");
+    response.status(500).send(error.body);
   }
 });
 
