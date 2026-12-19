@@ -6,7 +6,7 @@ const BASE_URL =
 const PAGE_SIZE = 10000;
 const RESULT_TYPE = "json";
 
-export const fetchIsaProducts = onRequest(async (request, response) => {
+export const fetchIsaProducts = onRequest({ timeoutSeconds: 30 }, async (request, response) => {
   response.set("Access-Control-Allow-Origin", "*");
 
   try {
@@ -87,7 +87,7 @@ export const fetchIsaProducts = onRequest(async (request, response) => {
       return;
     }
     console.error("Error occurred", error);
-    response.status(500).send("Internal server error");
+    response.status(500).send(error.body);
   }
 });
 
@@ -107,7 +107,7 @@ async function callApi(
   const url = urlObj.toString();
   console.log(`url: ${url}`);
 
-  const res = await fetchWithRetry(url);
+  const res = await fetch(url);
 
   if (!res.ok) {
     const errorBody = await res.text();
@@ -133,26 +133,4 @@ function extractPage(raw: any): { totalCount: number; items: any[] } {
   }
 
   return { totalCount, items };
-}
-
-const RETRYABLE_CODES = new Set([
-  "UND_ERR_CONNECT_TIMEOUT",
-  "ECONNRESET",
-  "ETIMEDOUT",
-  "EAI_AGAIN",
-]);
-
-async function fetchWithRetry(url: string, retries = 3): Promise<Response> {
-  for (let attempt = 0; ; attempt++) {
-    try {
-      return await fetch(url, { signal: AbortSignal.timeout(30000) });
-    } catch (e: any) {
-      const code = e?.cause?.code ?? e?.code;
-      const retryable = RETRYABLE_CODES.has(code) || e?.name === "TimeoutError";
-      if (!retryable || attempt >= retries) throw e;
-      const delay = 1000 * 2 ** attempt; // 1s, 2s, 4s
-      console.warn(`fetch retry ${attempt + 1} (${code}), wait ${delay}ms`);
-      await new Promise((r) => setTimeout(r, delay));
-    }
-  }
 }

@@ -333,10 +333,10 @@ class LikedRepository {
                       .map(
                         (element) => IsaMpBenefitRateOption(
                           baseDate: element["baseDate"],
-                          termAndRate: element["termAndRate"].map(
+                          termAndRate: (element["termAndRate"] as List<dynamic>).map(
                             (e) =>
-                                TermAndRate(term: e.trm, benefitRate: e.bnfRt),
-                          ),
+                                TermAndRate(term: e["trm"], benefitRate: e["bnfRt"]),
+                          ).toList(),
                         ),
                       )
                       .toList()

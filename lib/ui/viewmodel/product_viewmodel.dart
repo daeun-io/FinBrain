@@ -25,7 +25,7 @@ final repository = ProductRepository();
 @riverpod
 class FetchProductViewmodel extends _$FetchProductViewmodel {
   @override
-  Future<List<FinancialProduct>> build(ProductCategory ctg) async {
+  Future<List<FinancialProduct>?> build(ProductCategory ctg) async {
     try {
       final user = GoogleAuthService.getCurrentUser();
       if (user == null) {
@@ -102,7 +102,7 @@ class FetchProductViewmodel extends _$FetchProductViewmodel {
       }
     } catch (e) {
       debugPrint("[error] failed to load financial products : $e");
-      throw Exception("[error] failed to load financial products : $e");
+      return null;
     }
   }
 
@@ -110,6 +110,7 @@ class FetchProductViewmodel extends _$FetchProductViewmodel {
   // Toggle liked/unliked
   void toggleLiked(FinancialProduct product) {
     state.whenData((data) {
+      if(data == null) return;
       // 현재 관심 상태 가져오기
       // Fetch current liked status of product
       final isLiked = product.commonInfo.isLiked;
@@ -149,7 +150,7 @@ class FetchProductViewmodel extends _$FetchProductViewmodel {
 @riverpod
 class ProductViewmodel extends _$ProductViewmodel {
   @override
-  AsyncValue<List<FinancialProduct>> build(ProductCategory ctg) {
+  AsyncValue<List<FinancialProduct>?> build(ProductCategory ctg) {
     // 데이터, 필터, 기준 관찰하기
     // Watch data, filter and sorting criteria
     final criteria = ref.watch(sortOrFilterTextViewModelProvider(ctg));
@@ -167,12 +168,13 @@ class ProductViewmodel extends _$ProductViewmodel {
 
   // 데이터 정렬하기
   // Sort data by criteria
-  List<FinancialProduct> sortByCriteria(
+  List<FinancialProduct>? sortByCriteria(
     String criteria, [
     List<FinancialProduct>? prdt,
   ]) {
+    if(prdt == null && state.value == null) return null;
     final products = prdt ?? ((state.value == null) ? [] : [...state.value!]);
-
+    
     switch (ctg) {
       case ProductCategory.deposit:
       case ProductCategory.installment:

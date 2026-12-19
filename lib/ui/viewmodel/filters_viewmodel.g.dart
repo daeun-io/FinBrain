@@ -171,7 +171,7 @@ final class DialogFiltersViewModelProvider
 }
 
 String _$dialogFiltersViewModelHash() =>
-    r'8700d5bf2f1588f82a5d27842b98e82ab8115563';
+    r'9bfe9ff8b631bd740574b73230efa19c899f40c0';
 
 final class DialogFiltersViewModelFamily extends $Family
     with

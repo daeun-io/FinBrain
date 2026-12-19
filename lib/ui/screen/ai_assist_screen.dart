@@ -235,21 +235,21 @@ class _AiAssistScreenState extends ConsumerState<AiAssistScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
                                     AiExampleQuery(
-                                      query: "상품에 대해 자세히 설명해줘",
+                                      query: "상품에 대해 설명해줘",
                                       tapFunc: () => setState(() {
                                         processAiRequest(
                                           ref,
-                                          "상품에 대해 자세히 설명해줘",
+                                          "상품에 대해 설명해줘",
                                         );
                                       }),
                                     ),
                                     const SizedBox(height: 8.0),
                                     AiExampleQuery(
-                                      query: "관련 금융 용어의 정의를 설명해줘",
+                                      query: "관련 금융 용어의 정의를 알려줘",
                                       tapFunc: () => setState(() {
                                         processAiRequest(
                                           ref,
-                                          "관련 금융 용어의 정의를 설명해줘",
+                                          "관련 금융 용어의 정의를 알려줘",
                                         );
                                       }),
                                     ),

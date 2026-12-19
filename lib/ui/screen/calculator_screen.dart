@@ -519,7 +519,6 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                   showValueIndicator: ShowValueIndicator.alwaysVisible,
                 ),
                 child: Slider(
-                  divisions: _isHelpSelected ? null : 100,
                   min: rates.firstOrNull ?? 0.0,
                   max: rates.lastOrNull ?? 20.0,
                   label: _isHelpSelected

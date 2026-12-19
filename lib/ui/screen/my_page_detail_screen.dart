@@ -243,15 +243,23 @@ class _MyPageDetailScreenState extends ConsumerState<MyPageDetailScreen> {
           ),
         );
       },
-      child: ListTile(
-        title: Text(
-          title,
-          style: textTheme.bodyMedium!.copyWith(color: colorScheme.onSecondary),
-        ),
-        trailing: Icon(
-          Icons.arrow_forward_ios,
-          size: 16,
-          color: colorScheme.onSecondary,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        child: Row(
+          children: [
+            Text(
+              title,
+              style: textTheme.bodyMedium!.copyWith(
+                color: colorScheme.onSecondary,
+              ),
+            ),
+            const Spacer(),
+            Icon(
+              Icons.arrow_forward_ios,
+              size: 16,
+              color: colorScheme.onSecondary,
+            ),
+          ],
         ),
       ),
     );
@@ -275,16 +283,21 @@ class _MyPageDetailScreenState extends ConsumerState<MyPageDetailScreen> {
           ),
         );
       },
-      child: ListTile(
-        title: Text(
-          title,
-          style: textTheme.bodyMedium!.copyWith(color: colorScheme.onSecondary),
-        ),
-        leading: Icon(
-          Icons.campaign_outlined,
-          size: 24,
-          color: colorScheme.onSecondary,
-        ),
+      child: Row(
+        children: [
+          Text(
+            title,
+            style: textTheme.bodyMedium!.copyWith(
+              color: colorScheme.onSecondary,
+            ),
+          ),
+          const Spacer(),
+          Icon(
+            Icons.campaign_outlined,
+            size: 24,
+            color: colorScheme.onSecondary,
+          ),
+        ],
       ),
     );
   }

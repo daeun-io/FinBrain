@@ -42,7 +42,7 @@ final class CalculatorScreenViewmodelProvider
 }
 
 String _$calculatorScreenViewmodelHash() =>
-    r'9008e329a31d95f6bef7984065918df85ebbdf44';
+    r'4d82ad2bb81d6e2c9162d7303b387bd59364cecb';
 
 abstract class _$CalculatorScreenViewmodel extends $Notifier<List<double>> {
   List<double> build();

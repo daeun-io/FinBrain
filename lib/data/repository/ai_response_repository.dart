@@ -23,7 +23,7 @@ class AiResponseRepository {
     // Set AI prompt
     final prompt = <Content>[];
     final tone = await userDataSource.getAiTone();
-    if (product != null && tone != null) {
+    if (tone != null) {
       final tPrompt = switch (tone) {
         "설명적으로" => "차근차근 설명해주세요. 복잡한 내용도 쉽게 이해하도록 예시를 들어가며 단계별로 풀어서 설명해주세요.",
         "간결하게" => "핵심만 간단하게, 불필요한 설명을 제외하고 중요한 내용만 짧고 명확하게 설명해주세요",
@@ -32,11 +32,14 @@ class AiResponseRepository {
       };
       prompt.add(
         Content.text(
-          "${product.commonInfo.companyName}의 ${product.commonInfo.productName}에 대해 $text한 질문의 답을 $tPrompt",
+          (product != null)
+              // 상품별 AI 응답
+              ? "${product.commonInfo.companyName}의 ${product.commonInfo.productName}에 대해 $text한 질문의 답을 $tPrompt"
+              // AI 비교 분석
+              : text + tPrompt,
         ),
       );
     }
-
     // 응답 생성하기
     // Get AI response
     try {

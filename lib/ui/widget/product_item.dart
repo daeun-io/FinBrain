@@ -52,7 +52,7 @@ class _ProductItemState extends ConsumerState<ProductItem> {
     return ((widget.fromLikedScreen) ? likedList : productList).when(
       data: (data) {
         final product = data
-            .where(
+            ?.where(
               (e) => (widget.category == ProductCategory.isaMp)
                   ? e.commonInfo.productName == widget.productName &&
                         e.commonInfo.companyName == widget.companyName
